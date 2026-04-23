@@ -1,0 +1,31 @@
+services:
+  vibevoice:
+    image: ghcr.io/openttsgroup/vibevoice-open-tts:latest
+    container_name: vibevoice-open-tts
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./voices:/voices:ro
+      - ./cache:/root/.cache
+    environment:
+      # Pick one:
+      #   realtime -> VibeVoice-Realtime-0.5B, low latency, built-in voices only
+      #   tts      -> VibeVoice-1.5B, higher quality, supports voice cloning
+      VIBEVOICE_VARIANT: "realtime"
+      # VIBEVOICE_MODEL: "microsoft/VibeVoice-1.5B"  # override auto-default
+      VIBEVOICE_DEFAULT_VOICE: "en-Wayne_man"
+      LOG_LEVEL: "info"
+      # Uncomment to let browsers call the API from any origin:
+      # CORS_ENABLED: "true"
+      # Uncomment to fall back to CPU on a host without NVIDIA drivers:
+      # VIBEVOICE_DEVICE: "cpu"
+      # VIBEVOICE_DTYPE: "float32"
+      # VIBEVOICE_ATTN_IMPL: "sdpa"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    restart: unless-stopped

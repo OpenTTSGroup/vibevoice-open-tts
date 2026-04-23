@@ -1,0 +1,27 @@
+# VibeVoice runtime dependencies (curated subset of engine/pyproject.toml).
+# Torch / torchaudio are installed separately in the Dockerfile from the
+# official PyTorch index.
+#
+# VibeVoice's streamingtts extra pins transformers==4.51.3; we follow suit.
+#
+# Packages from engine/pyproject.toml that we intentionally omit:
+#   * gradio, aiortc, aiohttp — demo / websocket UI only
+#   * fastapi, uvicorn, pydub — supplied by requirements.api.txt (or unused)
+#   * pydub — only used by the Gradio demo helpers
+#
+# Kept because they are imported on engine module load:
+#   * transformers, accelerate, diffusers — model + scheduler
+#   * llvmlite, numba — pulled in transitively by librosa
+#   * librosa, scipy — audio utilities used by the processor
+#   * ml-collections, absl-py — config utilities inside the package
+transformers==4.51.3
+accelerate>=0.30
+diffusers>=0.27
+llvmlite>=0.40
+numba>=0.57
+librosa>=0.10
+scipy>=1.11
+ml-collections>=0.1
+absl-py>=2.0
+huggingface_hub>=0.23
+hf_transfer>=0.1.6
